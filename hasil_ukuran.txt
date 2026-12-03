@@ -1,0 +1,32 @@
++------------------------------------------+----------+----------+-------------------------------------------------------------------+
+| Table                                    | Op       | Msg_type | Msg_text                                                          |
++------------------------------------------+----------+----------+-------------------------------------------------------------------+
+| olist_ecommerce.cmp_orders_denorm        | optimize | note     | Table does not support optimize, doing recreate + analyze instead |
+| olist_ecommerce.cmp_orders_denorm        | optimize | status   | OK                                                                |
+| olist_ecommerce.cmp_orders_n             | optimize | note     | Table does not support optimize, doing recreate + analyze instead |
+| olist_ecommerce.cmp_orders_n             | optimize | status   | OK                                                                |
+| olist_ecommerce.cmp_zip_codes_n          | optimize | note     | Table does not support optimize, doing recreate + analyze instead |
+| olist_ecommerce.cmp_zip_codes_n          | optimize | status   | OK                                                                |
+| olist_ecommerce.cmp_order_reviews_denorm | optimize | note     | Table does not support optimize, doing recreate + analyze instead |
+| olist_ecommerce.cmp_order_reviews_denorm | optimize | status   | OK                                                                |
+| olist_ecommerce.cmp_order_reviews_n      | optimize | note     | Table does not support optimize, doing recreate + analyze instead |
+| olist_ecommerce.cmp_order_reviews_n      | optimize | status   | OK                                                                |
+| olist_ecommerce.cmp_reviews_n            | optimize | note     | Table does not support optimize, doing recreate + analyze instead |
+| olist_ecommerce.cmp_reviews_n            | optimize | status   | OK                                                                |
++------------------------------------------+----------+----------+-------------------------------------------------------------------+
++--------------------------+-----------------+----------+------------+-----------+
+| tabel                    | perkiraan_baris | data_mib | indeks_mib | total_mib |
++--------------------------+-----------------+----------+------------+-----------+
+| cmp_orders_denorm        |           98326 |    20.58 |      33.67 |     54.25 |
+| cmp_orders_n             |           98304 |    20.58 |      33.67 |     54.25 |
+| cmp_zip_codes_n          |           15456 |     0.45 |       0.00 |      0.45 |
+| cmp_order_reviews_denorm |           98446 |    15.59 |       8.56 |     24.16 |
+| cmp_order_reviews_n      |           98808 |    10.56 |       8.56 |     19.13 |
+| cmp_reviews_n            |           96731 |    11.55 |       0.00 |     11.55 |
++--------------------------+-----------------+----------+------------+-----------+
++--------------------------------------+-------------------+--------------------+-------------+----------------+
+| perbandingan                         | denormalisasi_mib | ternormalisasi_mib | selisih_mib | selisih_persen |
++--------------------------------------+-------------------+--------------------+-------------+----------------+
+| state pelanggan (orders + zip_codes) |             54.25 |              54.70 |       -0.45 |           -0.8 |
+| ulasan (order_reviews + reviews)     |             24.16 |              30.67 |       -6.52 |          -27.0 |
++--------------------------------------+-------------------+--------------------+-------------+----------------+

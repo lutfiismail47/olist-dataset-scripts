@@ -1,0 +1,43 @@
++--------------------+--------------+-------------------+--------+
+| nama_tabel         | jumlah_baris | jumlah_diharapkan | status |
++--------------------+--------------+-------------------+--------+
+| zip_codes          |        14994 |             14994 | OK     |
+| customers          |        96096 |             96096 | OK     |
+| product_categories |           73 |                73 | OK     |
+| products           |        32951 |             32951 | OK     |
+| sellers            |         3095 |              3095 | OK     |
+| orders             |        99441 |             99441 | OK     |
+| order_items        |       112650 |            112650 | OK     |
+| order_payments     |       103886 |            103886 | OK     |
+| reviews            |        98410 |             98410 | OK     |
+| order_reviews      |        99224 |             99224 | OK     |
++--------------------+--------------+-------------------+--------+
++------------------------------------------------------+--------+--------+
+| relasi                                               | orphan | status |
++------------------------------------------------------+--------+--------+
+| orders.customer_unique_id -> customers               |      0 | OK     |
+| orders.customer_zip_code_prefix -> zip_codes         |      0 | OK     |
+| order_items.order_id -> orders                       |      0 | OK     |
+| order_items.product_id -> products                   |      0 | OK     |
+| order_items.seller_id -> sellers                     |      0 | OK     |
+| order_payments.order_id -> orders                    |      0 | OK     |
+| order_reviews.order_id -> orders                     |      0 | OK     |
+| order_reviews.review_id -> reviews                   |      0 | OK     |
+| products.product_category_name -> product_categories |      0 | OK     |
++------------------------------------------------------+--------+--------+
++-------------+--------+------------+--------+
+| jenis       | jumlah | diharapkan | status |
++-------------+--------+------------+--------+
+| foreign key |      9 |          9 | OK     |
+| primary key |     10 |         10 | OK     |
++-------------+--------+------------+--------+
++-----------------------------------------------+-------+--------+
+| pemeriksaan                                   | hasil | status |
++-----------------------------------------------+-------+--------+
+| pesanan tanpa item (audit: 775)               |   775 | OK     |
+| pesanan tanpa pembayaran (audit: 1)           |     1 | OK     |
+| pesanan tanpa ulasan (audit: 768)             |   768 | OK     |
+| produk tanpa kategori (audit: 610)            |   610 | OK     |
+| review_id dipakai >1 pesanan (audit: 789)     |   789 | OK     |
+| pesanan delivered tanpa tgl terima (audit: 8) |     8 | OK     |
++-----------------------------------------------+-------+--------+

@@ -1,0 +1,9 @@
+query,deskripsi,median_sebelum_ms,min_sebelum_ms,maks_sebelum_ms,median_sesudah_ms,min_sesudah_ms,maks_sesudah_ms,rasio_sebelum_per_sesudah,explain_sebelum,explain_sesudah
+Q1,Jumlah pesanan berstatus canceled,60.283,55.993,63.535,0.536,0.518,0.620,112.46,orders:ALL:-:98336,orders:ref:idx_orders_status:625
+Q2,Jumlah pesanan pada Januari 2018 (rentang tanggal),58.407,57.137,61.011,3.485,3.430,3.527,16.76,orders:ALL:-:98336,orders:range:idx_orders_purchase:13440
+Q3,Pesanan milik pelanggan dengan pesanan terbanyak,59.614,59.309,60.091,0.515,0.454,0.695,115.69,orders:ALL:-:98336,orders:ref:idx_orders_customer_unique:17
+Q4,Total penjualan produk terlaris,69.281,68.641,70.631,4.255,3.859,8.066,16.28,order_items:ALL:-:111757,order_items:ref:idx_items_product:527
+Q5,Jumlah pesanan penjual dengan item terbanyak,68.683,68.483,72.785,3.403,3.331,3.691,20.18,order_items:ALL:-:111757,order_items:ref:idx_items_seller:2033
+Q6,Pesanan yang memakai satu review_id,48.800,48.051,54.437,0.284,0.265,0.319,171.80,order_reviews:index:PRIMARY:98808,order_reviews:ref:idx_orev_review:3
+Q7,Penjual di negara bagian RJ (tabel kecil),2.482,2.451,4.100,0.892,0.836,0.937,2.78,sellers:ALL:-:3095,sellers:ref:idx_sellers_state:171
+Q8,Nilai item pada pesanan canceled (JOIN),69.790,68.145,72.413,6.016,5.944,15.270,11.60,o:ALL:-:98336 | i:ref:PRIMARY:1,o:ref:idx_orders_status:625 | i:ref:PRIMARY:1

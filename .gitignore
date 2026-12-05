@@ -1,0 +1,10 @@
+# Python caches
+__pycache__/
+*.pyc
+.venv/
+venv/
+venv_olist/
+# Raw Olist dataset files (CC BY-NC-SA 4.0): download from Kaggle instead
+olist_*.csv
+product_category_name_translation.csv
+# Temporary benchmark outputs are kept: hasil_benchmark*.csv/.md are results

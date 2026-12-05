@@ -4,8 +4,8 @@ Cara pakai (di komputer kamu, butuh Python + pandas):
     pip install pandas
     python agregasi_geolocation.py olist_geolocation_dataset.csv
 Output:
-    olist_geolocation_agg.csv   -> UPLOAD file ini ke Claude (ukuran jauh lebih kecil)
-    geolocation_profil.txt      -> UPLOAD juga (statistik audit file asli)
+    olist_geolocation_agg.csv   -> satu baris per zip code prefix
+    geolocation_profil.txt      -> statistik audit file asli
 """
 import sys
 import pandas as pd

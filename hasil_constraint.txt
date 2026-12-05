@@ -1,0 +1,22 @@
+Uji constraint (03_validasi.sql, bagian V5)
+Database: olist_ecommerce, MariaDB 10.4.32. Setiap perintah gagal seperti yang diharapkan.
+
+(a) PK ganda
+INSERT INTO customers SELECT customer_unique_id FROM customers LIMIT 1;
+#1062 - Duplicate entry '0000366f3b9a7992bf8c76cfdf3221e2' for key 'PRIMARY'
+
+(b) FK tidak valid
+INSERT INTO order_items VALUES ('x', 1, 'x', 'x', NOW(), 10, 1);
+#1452 - Cannot add or update a child row: a foreign key constraint fails (`olist_ecommerce`.`order_items`, CONSTRAINT `fk_items_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`order_id`) ON DELETE CASCADE ON UPDATE CASCADE)
+
+(c) CHECK skor ulasan
+INSERT INTO reviews VALUES ('uji', 9, NULL, NULL, NOW(), NOW());
+#4025 - CONSTRAINT `ck_reviews_score` failed for `olist_ecommerce`.`reviews`
+
+(d) hapus induk dipakai
+DELETE FROM sellers LIMIT 1;
+#1451 - Cannot delete or update a parent row: a foreign key constraint fails (`olist_ecommerce`.`order_items`, CONSTRAINT `fk_items_seller` FOREIGN KEY (`seller_id`) REFERENCES `sellers` (`seller_id`) ON UPDATE CASCADE)
+
+(e) kategori tidak ada
+INSERT INTO products (product_id, product_category_name) VALUES ('uji', 'kategori_tidak_ada');
+#1452 - Cannot add or update a child row: a foreign key constraint fails (`olist_ecommerce`.`products`, CONSTRAINT `fk_products_category` FOREIGN KEY (`product_category_name`) REFERENCES `product_categories` (`product_category_name`) ON UPDATE CASCADE)

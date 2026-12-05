@@ -207,7 +207,7 @@ def main():
     if not a.keep:
         cur.execute(f"DROP DATABASE {DST}")
     conn.close()
-    print("\nSelesai. Kirim isi hasil_benchmark.md (dan hasil_benchmark.csv) ke Claude.")
+    print("\nSelesai. Hasil tersimpan di hasil_benchmark.md dan hasil_benchmark.csv.")
 
 
 if __name__ == "__main__":

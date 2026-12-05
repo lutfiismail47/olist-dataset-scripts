@@ -1,7 +1,6 @@
 -- =====================================================================
 -- 01_ddl.sql  |  Olist E-Commerce  |  Basis Data Relasional (10 tabel, 3NF*)
--- DBMS        : MySQL 8.0+ (juga berjalan di MariaDB 10.5+)
--- Cara pakai  : jalankan seluruh file ini di MySQL Workbench (Ctrl+Shift+Enter)
+-- DBMS        : diuji pada MariaDB 10.4.32 (XAMPP)
 -- Catatan     : *order_items memenuhi 2NF; dua dependensi non-kunci di tabel itu
 --               didokumentasikan sebagai keterbatasan (lihat laporan Tahap 3).
 -- =====================================================================

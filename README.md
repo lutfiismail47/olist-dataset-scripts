@@ -39,7 +39,7 @@ The geolocation file is not loaded into the database (see "Design notes").
 |---|---|---|
 | `01_ddl.sql` | Creates `olist_ecommerce` with 10 tables, 10 primary keys, 9 foreign keys, and 4 CHECK constraints | - |
 | `02_import_olist.py` | Cleans and loads the CSV files in foreign-key order | - |
-| `03_validasi.sql` | Compares row counts, orphan rows, key counts, and six audit counts with the loaded database | `hasil_validasi.txt` |
+| `03_validasi.sql` | Compares row counts, orphan rows, key counts, and six audit counts with the loaded database; section V5 lists five constraint tests to run by hand | `hasil_validasi.txt`, `hasil_constraint.txt` |
 | `04_dml_query.sql` | INSERT/UPDATE/DELETE examples (inside transactions that are rolled back) and eight report queries | `hasil_query.txt` |
 | `05_ukuran_tabel.sql` | Builds `cmp_*` comparison tables and compares storage size of normalized and denormalized variants | `hasil_ukuran.txt` |
 | `06_uji_anomali.sql` | Four update/insert/delete anomaly tests, each rolled back; drops the `cmp_*` tables at the end | `hasil_anomali.txt` |
@@ -60,7 +60,7 @@ pip install pandas pymysql
 python 02_import_olist.py --dir /path/to/olist-csv --user root --password "..."
 # add --truncate to reload into tables that already contain data
 ```
-3. **Validate.** Run `03_validasi.sql`. Every `status` column should read `OK`. The constraint tests in section V5 of the file are commented out and must be run one at a time; each is expected to fail with the error noted beside it.
+3. **Validate.** Run `03_validasi.sql`. Every `status` column should read `OK`. The constraint tests in section V5 of the file are commented out and must be run one at a time; each is expected to fail with the error noted beside it. The five tests were run one by one on MariaDB 10.4.32, and the error messages are recorded in `hasil_constraint.txt` (errors 1062, 1452, 4025, 1451, and 1452).
 4. **DML and queries.** Run `04_dml_query.sql` block by block. The DML part ends with `ROLLBACK`, so the imported data stays unchanged.
 5. **Storage comparison.** Run `05_ukuran_tabel.sql`. Size is `data_length + index_length` from `information_schema.TABLES`, in MiB, after `OPTIMIZE TABLE` on tables loaded in primary-key order.
 6. **Anomaly tests.** Run `06_uji_anomali.sql` after step 5, because it uses the `cmp_*` tables and removes them at the end.
@@ -98,5 +98,5 @@ Foreign keys from `order_items`, `order_payments`, and `order_reviews` to `order
  
 - The script copies `orders`, `order_items`, `order_reviews`, and `sellers` into a separate database, `olist_bench`, ordered by primary key. `CREATE TABLE ... LIKE` does not copy foreign keys. All eight secondary indexes of the schema are dropped for the baseline, leaving primary and unique keys. Seven indexes are then created (`idx_orders_zip`, which supports a foreign key, is not recreated), `ANALYZE TABLE` is run, and the queries are timed again.
 - Each query is run once for warm-up and then 7 times; the median is recorded. The reported study ran the whole script twice (`hasil_benchmark_1.md`, `hasil_benchmark_2.md`) and reports the range of the two medians. Index speed-ups were 10.6 to 172 times for seven queries and 2.7 to 2.8 times for the query on the small `sellers` table.
-- Limits: two runs, no statistical test, one laptop, a 16 MiB buffer pool that is smaller than the `orders` table, only highly selective queries, and **no measurement of the write cost of the indexes**. The ratios should not be extended beyond this setup.
+- Limits: two runs started 27 seconds apart (so they capture only process-to-process variation, not variation across time or hardware), no statistical test, one laptop, a 16 MiB buffer pool that is smaller than the `orders` table, mostly highly selective queries (after indexing, Q2 examines about 13.7% of `orders` and Q7 about 5.5% of `sellers`, according to `EXPLAIN`), and **no measurement of the write cost of the indexes**. The ratios should not be extended beyond this setup.
 - The storage and anomaly tests use comparison tables built from the same data. They illustrate what normalization prevents; they do not measure how often anomalies would occur in practice.
